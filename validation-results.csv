@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,All 160 records load; required fields are present; valid records are accepted.,160 records loaded; 0 missing cells; 0 duplicate rows; all timestamps parse; all statuses are in open/pending/closed.,PASS,working-output.csv; source practice-data.csv; validation-summary.txt
+T02,Missing or empty input,An empty input is detected and reported; no records are written as valid output.,Simulated an empty input table with the same 5-column schema; row count was 0 and the validation check reported EMPTY_INPUT. No valid records were emitted.,PASS,validation-summary.txt (T02 empty-input simulation)
+T03,Constraint violation,A record with negative watts is rejected because watts must be non-negative.,Injected one synthetic record with watts = -5; the non-negative-watts rule flagged the record and it was rejected.,PASS,validation-summary.txt (T03 synthetic negative-watts test)

@@ -1,0 +1,51 @@
+SENSOR FLOW ASSIGNMENT — VALIDATION SUMMARY
+
+Input
+- File: practice-data.csv
+- Records: 160
+- Fields: timestamp, sensor_id, watts, voltage, status
+- Timestamp range: 2026-01-01T08:00:00Z to 2026-01-07T23:00:00Z
+- Unique sensors: 8
+- Missing cells: 0
+- Duplicate rows: 0
+- Watts range: 20 to 497 W (mean 256.93 W)
+- Voltage range: 3 to 12 V
+- Status counts: {'pending': 67, 'closed': 48, 'open': 45}
+
+Validation rules / assumptions
+1. timestamp must parse as an ISO date/time value.
+2. sensor_id is text and must not be blank.
+3. watts is numeric and must be >= 0 W.
+4. voltage is numeric and must be within 0–12 V for this exercise (observed supplied range: 3–12 V). This is an exercise assumption, not a hardware specification.
+5. status must be one of: open, pending, closed.
+6. Missing values are not silently replaced.
+
+Tests
+T01 — Normal input: PASS
+Expected: all records load and satisfy the checks.
+Observed: 160 records loaded; no missing cells or duplicate rows; timestamps parse; statuses are valid; no negative watts; voltage is within the exercise range.
+Evidence: working-output.csv and source practice-data.csv.
+
+T02 — Empty input: PASS
+Expected: detect empty input and do not create valid output records.
+Observed: an empty table with the expected five columns was simulated; 0 rows were detected and the EMPTY_INPUT condition was reported. No records were emitted.
+Evidence: this documented empty-input simulation.
+
+T03 — Constraint violation: PASS
+Expected: reject a record with negative watts.
+Observed: a synthetic test record with watts = -5 was injected; it was flagged by the non-negative-watts rule and rejected.
+Evidence: this documented synthetic negative-watts test.
+
+Workflow
+1. Keep practice-data.csv unchanged as the original input.
+2. Read the field definitions from data-dictionary.csv.
+3. Validate types, missing values, duplicate rows, timestamps and documented constraints.
+4. Save accepted records as working-output.csv.
+5. Record expected and observed outcomes in validation-results.csv.
+6. Use architecture.png to show the conceptual sensor-to-dashboard path.
+
+Limitations
+- The supplied dataset is fictional practice data; it does not prove physical sensor, network, database or dashboard operation.
+- The task files do not specify a real sensor model, microcontroller, protocol, database product or dashboard product. Those are shown as conceptual architecture blocks.
+- The 0–12 V voltage range is an exercise assumption based on the provided sample values, not a universal electrical limit.
+- No missing values were found in the supplied input; the empty-input test is a separate simulated validation case.
